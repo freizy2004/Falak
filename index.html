@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: radial-gradient(circle, #ff004c, #ff7aa2);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding-top: 40px;
+      color: white;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 42px;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+    }
+
+    p {
+      font-size: 24px;
+      margin: 10px;
+    }
+
+    img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 7px solid white;
+      box-shadow: 0 0 35px rgba(255,255,255,0.9);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px white; }
+      to { box-shadow: 0 0 50px hotpink; }
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 15px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    #nextBtn, #yesBtn {
+      background: white;
+      color: hotpink;
+    }
+
+    #noBtn {
+      background: black;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 28px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    #begText {
+      font-size: 26px;
+      color: yellow;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .typing {
+      font-size: 26px;
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    .cat {
+      width: 220px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px white;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <img src="falak.jpg" alt="❤️">
+  <h1>Hey my pookie Falak 💖</h1>
+  <div class="typing" id="typeText"></div>
+  <button id="nextBtn">Next 👉</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <h1>One Question… 😳💘</h1>
+  <h1>Will you be my Valentine?</h1>
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No 😢</button>
+  <p id="begText"></p>
+</div>
+
+<!-- AUDIO -->
+<audio id="crySound" src="https://www.fesliyanstudios.com/play-mp3/4385"></audio>
+<audio id="happySound" src="https://files.catbox.moe/4w7k9m.mp3"></audio>
+
+<script>
+  const crySound = document.getElementById("crySound");
+  const happySound = document.getElementById("happySound");
+
+  function unlockAudio() {
+    crySound.play().then(() => crySound.pause()).catch(()=>{});
+    happySound.play().then(() => happySound.pause()).catch(()=>{});
+    document.removeEventListener("click", unlockAudio);
+  }
+  document.addEventListener("click", unlockAudio);
+
+  // typing text
+  const text = "I wanna ask you something really important 🥺💖";
+  let index = 0;
+  function typeEffect() {
+    if (index < text.length) {
+      typeText.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeEffect, 60);
+    }
+  }
+  typeEffect();
+
+  let noCount = 0;
+  let yesSize = 22;
+  let noSize = 22;
+
+  // ❤️ Personalized with Farhan
+  const begMessages = [
+    "Pleaseee 😭💔",
+    "Don’t break Farhan’s heart 🥺",
+    "Farhan is really crying now 😭",
+    "Say yes baby 💕",
+    "Farhan loves you so much 😭💖",
+    "I’m begging you — Farhan needs you 😭",
+    "Why are you doing this to Farhan 😭",
+    "Only YES exists now 😌"
+  ];
+
+  nextBtn.onclick = () => {
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+  };
+
+  // NO 😭
+  noBtn.onclick = function() {
+    noCount++;
+
+    crySound.currentTime = 0;
+    crySound.play().catch(()=>{});
+
+    begText.innerText =
+      begMessages[Math.min(noCount - 1, begMessages.length - 1)];
+
+    yesSize += 16;
+    yesBtn.style.fontSize = yesSize + "px";
+
+    noSize -= 3;
+    noBtn.style.fontSize = noSize + "px";
+
+    this.style.position = "absolute";
+    this.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    this.style.top = Math.random() * (window.innerHeight - 80) + "px";
+
+    if (noCount > 7) this.style.display = "none";
+  };
+
+  // YES 💖💍
+  yesBtn.onclick = function() {
+    happySound.currentTime = 0;
+    happySound.play().catch(()=>{});
+
+    document.body.innerHTML = `
+      <h1>😭💖 YESSSS 💖😭</h1>
+      <p>I love you so much baby ❤️</p>
+      <p>You are my girl, my baby, my entire world 🌎💞</p>
+      <p>My heart, my peace, my everything 💕</p>
+      <p>— Yours forever, Farhan 💍💖</p>
+      <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+      <h1>💖💖💖</h1>
+    `;
+
+    startConfetti();
+  };
+
+  function startConfetti() {
+    for (let i = 0; i < 350; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.backgroundColor =
+        ["red","pink","white","hotpink","gold","purple"][Math.floor(Math.random()*6)];
+      c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  function createHearts() {
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = "💖";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (Math.random() * 25 + 20) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 150);
+  }
+
+  createHearts();
+</script>
+
+</body>
+</html>
